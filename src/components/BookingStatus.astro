@@ -1,0 +1,52 @@
+---
+import { buttonVariants } from "./ui/button";
+import BookingEmbed from "./BookingEmbed";
+import { calLinkFromUrl, isBookingConfigured, isDepositConfigured, site } from "../config/site";
+
+const bookingReady = isBookingConfigured(site.bookingUrl);
+const depositReady = isDepositConfigured(site.depositUrl);
+const calLink = bookingReady ? calLinkFromUrl(site.bookingUrl) : "";
+---
+
+<div class="booking-status">
+  <h2>Calendar</h2>
+  {
+    bookingReady ? (
+      <>
+        <p>Choose a service and a time in the calendar.</p>
+        <div class="actions">
+          <a class={buttonVariants()} href={site.bookingUrl} target="_blank" rel="noopener noreferrer">
+            Open the calendar
+            <span class="sr-only"> (opens in a new tab)</span>
+          </a>
+        </div>
+        <BookingEmbed client:load calLink={calLink} />
+      </>
+    ) : (
+      <>
+        <p>Online booking is not open on this site yet.</p>
+        <p class="supply">[Client to supply: Cal.com booking link]</p>
+      </>
+    )
+  }
+
+  <h2>Deposit</h2>
+  {
+    depositReady ? (
+      <>
+        <p>The deposit keeps the date. The balance is paid at the appointment.</p>
+        <div class="actions">
+          <a class={buttonVariants({ variant: "outline" })} href={site.depositUrl} target="_blank" rel="noopener noreferrer">
+            Pay the deposit
+            <span class="sr-only"> (opens in a new tab)</span>
+          </a>
+        </div>
+      </>
+    ) : (
+      <>
+        <p>The deposit keeps the date. Payment from this page is not open yet.</p>
+        <p class="supply">[Client to supply: deposit payment link]</p>
+      </>
+    )
+  }
+</div>

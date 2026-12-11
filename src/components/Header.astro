@@ -1,0 +1,130 @@
+---
+import { nav, site } from "../config/site";
+import { CloseGlyph, MenuGlyph } from "./icons";
+
+interface Props {
+  overlay?: boolean;
+}
+
+const { overlay = false } = Astro.props;
+const current = Astro.url.pathname.replace(/\/$/, "") || "/";
+
+function isCurrent(href: string) {
+  return current === href;
+}
+
+const menuLinks = nav.filter((item) => item.href !== "/booking");
+const booking = nav.find((item) => item.href === "/booking");
+---
+
+<header class:list={["site-header", { "header-overlay": overlay }]}>
+  <div class="wrap header-bar">
+    <a class="wordmark" href="/">{site.name}</a>
+    <nav class="desktop-nav" aria-label="Primary">
+      <ul>
+        {
+          nav.map((item) => (
+            <li>
+              <a class="nav-link" href={item.href} aria-current={isCurrent(item.href) ? "page" : undefined}>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    <details class="mobile-nav">
+      <summary class="menu-toggle" aria-controls="mobile-menu" aria-expanded="false">
+        <span class="menu-label when-closed">
+          <MenuGlyph />
+          Menu
+        </span>
+        <span class="menu-label when-open">
+          <CloseGlyph />
+          Close
+        </span>
+      </summary>
+      <div id="mobile-menu" class="mobile-panel" role="dialog" aria-modal="true" aria-label="Menu" tabindex="-1">
+        <nav aria-label="Mobile">
+          <ul class="mobile-links">
+            {
+              menuLinks.map((item) => (
+                <li>
+                  <a href={item.href} aria-current={isCurrent(item.href) ? "page" : undefined}>
+                    {item.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+        {
+          booking && (
+            <div class="mobile-action">
+              <a class="mobile-booking" href={booking.href} aria-current={isCurrent(booking.href) ? "page" : undefined}>
+                {booking.label}
+              </a>
+            </div>
+          )
+        }
+      </div>
+    </details>
+  </div>
+</header>
+
+<script>
+  const menu = document.querySelector<HTMLDetailsElement>(".mobile-nav");
+  const header = document.querySelector<HTMLElement>(".header-overlay");
+  const toggle = menu?.querySelector("summary");
+  const panel = menu?.querySelector<HTMLElement>("#mobile-menu");
+
+  function setPageInert(on: boolean) {
+    document.querySelectorAll<HTMLElement>("body > *:not(.site-header)").forEach((node) => {
+      node.toggleAttribute("inert", on);
+    });
+  }
+
+  function closeMenu(restoreFocus: boolean) {
+    if (!menu?.open) return;
+    menu.open = false;
+    if (restoreFocus) toggle?.focus({ preventScroll: true });
+  }
+
+  if (menu && toggle && panel) {
+    menu.addEventListener("toggle", () => {
+      const open = menu.open;
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      document.documentElement.classList.toggle("nav-open", open);
+      setPageInert(open);
+      if (open) panel.focus({ preventScroll: true });
+    });
+
+    panel.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        closeMenu(true);
+      });
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (!menu.open) return;
+      if (event.key === "Escape") {
+        event.preventDefault();
+        closeMenu(true);
+      }
+    });
+  }
+
+  if (header) {
+    const hero = document.querySelector(".hero");
+    const syncHeader = () => {
+      const open = Boolean(menu?.open);
+      const overHero = hero ? hero.getBoundingClientRect().bottom > 8 : false;
+      header.classList.toggle("is-parked", !overHero);
+      header.classList.toggle("is-solid", overHero && (open || window.scrollY > 24));
+    };
+
+    syncHeader();
+    window.addEventListener("scroll", syncHeader, { passive: true });
+    menu?.addEventListener("toggle", syncHeader);
+  }
+</script>

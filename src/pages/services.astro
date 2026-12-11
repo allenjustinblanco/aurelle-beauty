@@ -1,0 +1,50 @@
+---
+import Base from "../layouts/Base.astro";
+import Still from "../components/Still.astro";
+import { images, services, site } from "../config/site";
+---
+
+<Base
+  title="Services"
+  description={`${site.name} appointments: bridal makeup, bridal parties, events, and lessons.`}
+>
+  <section class="page-start wrap" data-reveal>
+    <span class="rule" aria-hidden="true"></span>
+    <h1>Services</h1>
+    <p class="lead">
+      Four appointments. Wedding work is timed so the people who are photographed first are ready first.
+    </p>
+  </section>
+
+  <figure class="page-banner wrap-wide" data-reveal>
+    <Still {...images.servicesBanner} loading="eager" />
+  </figure>
+
+  <section class="section" data-reveal aria-labelledby="service-list-heading">
+    <div class="wrap">
+      <h2 id="service-list-heading" class="sr-only">Appointment types</h2>
+      <ul class="service-list">
+        {
+          services.map((service) => (
+            <li class="service">
+              <p class="service-index">{service.index}</p>
+              <div>
+                <h3>{service.name}</h3>
+                <p class="service-copy">{service.summary}</p>
+                <p class="supply">{service.includesMarker}</p>
+                <p class="supply">{service.durationMarker}</p>
+                {service.extraMarkers?.map((marker) => (
+                  <p class="supply">{marker}</p>
+                ))}
+              </div>
+              <p class="supply">{service.priceMarker}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="page-follow">
+        <a class="inline-link" href="/booking">How booking works</a>
+      </p>
+    </div>
+  </section>
+</Base>

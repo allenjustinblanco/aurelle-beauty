@@ -1,0 +1,57 @@
+---
+import Base from "../layouts/Base.astro";
+import { images, services, site } from "../config/site";
+---
+
+<Base title="About" description={`${site.name} is hired to do makeup for other people: brides, wedding parties, and guests at events.`}>
+  <section class="page-start wrap" data-reveal>
+    <div class="about-grid">
+      <div class="about-copy">
+        <span class="rule" aria-hidden="true"></span>
+        <h1>About</h1>
+        <p>
+          {site.name} is hired to do makeup for other people: brides, wedding parties, and guests at events.
+        </p>
+        <p>The work is the appointment. There is no product shop on this site.</p>
+        <p class="supply">[Client to supply: a short biography in your own words.]</p>
+      </div>
+      <figure class="about-figure">
+        <img
+          src={images.portrait.src}
+          width={images.portrait.width}
+          height={images.portrait.height}
+          alt={images.portrait.alt}
+        />
+        <figcaption>{images.portrait.caption}</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" data-reveal aria-labelledby="appointments-heading">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="appointments-heading">The appointments</h2>
+        <p class="section-intro">
+          Bridal makeup, the bridal party, events, and a lesson. Each one is booked on its own.
+        </p>
+      </div>
+      <ul class="appointment-list">
+        {
+          services.map((service) => (
+            <li>
+              <p class="service-index">{service.index}</p>
+              <div>
+                <h3>{service.name}</h3>
+                <p>{service.summary}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="actions">
+        <a class="inline-link" href="/services">Services</a>
+        <a class="inline-link" href="/booking">Book a date</a>
+      </div>
+    </div>
+  </section>
+</Base>

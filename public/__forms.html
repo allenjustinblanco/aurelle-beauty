@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Contact form</title>
+  </head>
+  <body>
+    <!-- Static copy so Netlify can detect the contact form at deploy time. -->
+    <form name="contact" method="POST" action="/" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="hidden" name="form-name" value="contact" />
+      <p>
+        <label>Do not fill this in <input name="bot-field" /></label>
+      </p>
+      <label>Name <input type="text" name="name" /></label>
+      <label>Email <input type="email" name="email" /></label>
+      <label>Phone <input type="tel" name="phone" /></label>
+      <label>Event date <input type="date" name="date" /></label>
+      <label>Message <textarea name="message"></textarea></label>
+    </form>
+  </body>
+</html>

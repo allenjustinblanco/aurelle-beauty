@@ -1,0 +1,37 @@
+---
+import Base from "../layouts/Base.astro";
+import BookingStatus from "../components/BookingStatus.astro";
+import { site } from "../config/site";
+---
+
+<Base
+  title="Booking"
+  description={`Hold a date with ${site.name}. A deposit keeps the appointment. The balance is paid then.`}
+>
+  <section class="page-start wrap" data-reveal>
+    <div class="booking-grid">
+      <div class="booking-copy">
+        <span class="rule" aria-hidden="true"></span>
+        <h1>Book a date</h1>
+        <p>A date is held when the deposit is paid. The balance is paid at the appointment.</p>
+        <ol class="steps">
+          <li>
+            <span class="service-index">1</span>
+            <p>Choose a service and a time.</p>
+          </li>
+          <li>
+            <span class="service-index">2</span>
+            <p>Pay the deposit. That holds the date.</p>
+          </li>
+          <li>
+            <span class="service-index">3</span>
+            <p>Meet at the agreed time. The balance is paid then.</p>
+          </li>
+        </ol>
+        <p class="supply">[Client to supply: cancellation policy]</p>
+        <p class="supply">[Client to supply: what a client should do before the appointment]</p>
+      </div>
+      <BookingStatus />
+    </div>
+  </section>
+</Base>

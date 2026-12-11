@@ -1,0 +1,124 @@
+---
+import "../styles/global.css";
+import "../styles/site.css";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { fontFaceCss, fontPreloads } from "../styles/fonts";
+import { images, site } from "../config/site";
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** Home hero is full-bleed and dark, so the header sits on it. */
+  headerOverlay?: boolean;
+}
+
+const { title = site.name, description = site.description, headerOverlay = false } = Astro.props;
+const fullTitle = title === site.name ? site.name : `${title} — ${site.name}`;
+const canonical = site.url ? new URL(Astro.url.pathname, site.url).href : "";
+const ogImage = site.url ? new URL(images.og.src, site.url).href : images.og.src;
+---
+
+<!doctype html>
+<html lang="en" class="fonts-pending">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {
+      fontPreloads.map((href) => (
+        <link rel="preload" href={href} as="font" type="font/woff2" crossorigin fetchpriority="high" />
+      ))
+    }
+    <style is:inline set:html={fontFaceCss} />
+    <script is:inline>
+      (function () {
+        var root = document.documentElement;
+        try {
+          if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            root.classList.add("motion");
+          }
+        } catch (err) {}
+        var sample = "AaBb";
+        var specs = [
+          '500 16px "Cormorant Garamond"',
+          'italic 500 16px "Cormorant Garamond"',
+          "400 16px Outfit",
+          "500 16px Outfit",
+        ];
+        window.__aurelleFonts = Promise.all(
+          specs.map(function (spec) {
+            return document.fonts.load(spec, sample);
+          }),
+        );
+        window.__aurelleFontTimer = setTimeout(function () {
+          root.classList.add("fonts-ready");
+          root.classList.remove("fonts-pending");
+        }, 12000);
+      })();
+    </script>
+    <noscript>
+      <style>
+        html.fonts-pending body {
+          visibility: visible;
+        }
+      </style>
+    </noscript>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#f3eee6" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{fullTitle}</title>
+    {canonical ? <link rel="canonical" href={canonical} /> : null}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content={String(images.og.width)} />
+    <meta property="og:image:height" content={String(images.og.height)} />
+    <meta property="og:image:alt" content={images.og.alt} />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <Header overlay={headerOverlay} />
+    <main id="content">
+      <slot />
+    </main>
+    <Footer />
+    <script is:inline>
+      (function () {
+        var root = document.documentElement;
+        if (root.classList.contains("motion") && "IntersectionObserver" in window) {
+          root.classList.add("motion-reveal");
+          var io = new IntersectionObserver(
+            function (entries) {
+              entries.forEach(function (entry) {
+                var tall = entry.boundingClientRect.height > window.innerHeight;
+                var enough =
+                  entry.intersectionRatio >= 0.12 ||
+                  (tall &&
+                    entry.isIntersecting &&
+                    entry.intersectionRect.height >= window.innerHeight * 0.12);
+                if (!enough) return;
+                entry.target.classList.add("is-in");
+                io.unobserve(entry.target);
+              });
+            },
+            { threshold: [0, 0.12, 0.2, 0.35, 0.5] },
+          );
+          document.querySelectorAll("[data-reveal]").forEach(function (node) {
+            io.observe(node);
+          });
+        }
+        function reveal() {
+          clearTimeout(window.__aurelleFontTimer);
+          root.classList.add("fonts-ready");
+          root.classList.remove("fonts-pending");
+        }
+        var ready = window.__aurelleFonts || Promise.resolve();
+        ready.then(reveal, reveal);
+      })();
+    </script>
+  </body>
+</html>

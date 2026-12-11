@@ -1,0 +1,159 @@
+---
+import Base from "../layouts/Base.astro";
+import { buttonVariants } from "../components/ui/button";
+import { images, isBookingConfigured, portfolio, services, site } from "../config/site";
+
+const bookingReady = isBookingConfigured(site.bookingUrl);
+const bookingLabel = bookingReady ? "Check availability" : "How booking works";
+const homePortfolio = portfolio.filter((item) => item.home);
+const heroPlate = portfolio.find((item) => item.src === "/images/portfolio/05.jpg") ?? portfolio[0];
+---
+
+<Base headerOverlay>
+  <section class="hero theme-inverse" aria-labelledby="hero-heading">
+    <div class="hero-media">
+      <img
+        src={heroPlate.src}
+        width={heroPlate.width}
+        height={heroPlate.height}
+        alt={heroPlate.alt}
+        loading="eager"
+        decoding="async"
+        fetchpriority="high"
+      />
+    </div>
+    <div class="hero-scrim" aria-hidden="true"></div>
+    <div class="wrap hero-copy">
+      <span class="rule" aria-hidden="true"></span>
+      <p class="hero-kicker">Getting ready</p>
+      <h1 id="hero-heading">
+        <span class="hero-line">Bridal and event makeup, </span>
+        <span class="hero-line"><em>decided</em> before the day begins.</span>
+      </h1>
+      <p class="hero-lead">
+        Bridal makeup, bridal parties, and events — applied in person and planned ahead of the day.
+      </p>
+      <div class="hero-actions">
+        <a class={buttonVariants({ size: "lg" })} href="/booking">{bookingLabel}</a>
+        <a class="inline-link" href="/services">View the four services</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="services" data-reveal aria-labelledby="services-heading">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="rule" aria-hidden="true"></span>
+          <h2 id="services-heading">Services</h2>
+        </div>
+        <p class="section-intro">
+          Four appointments. Wedding work is timed so the people who are photographed first are ready first.
+        </p>
+      </div>
+      <ul class="service-list">
+        {
+          services.map((service) => (
+            <li class="service">
+              <p class="service-index">{service.index}</p>
+              <div>
+                <h3>{service.name}</h3>
+                <p class="service-copy">{service.summary}</p>
+              </div>
+              <p class="supply">{service.priceMarker}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="actions">
+        <a class="inline-link" href="/services">All service details</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="portfolio" data-reveal aria-labelledby="portfolio-heading">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="rule" aria-hidden="true"></span>
+          <h2 id="portfolio-heading">Portfolio</h2>
+        </div>
+        <p class="section-intro">
+          Bridal days, evenings, and the details in between.
+        </p>
+      </div>
+      <ul class="portfolio-grid portfolio-stagger">
+        {
+          homePortfolio.map((item) => (
+            <li>
+              <figure class="frame">
+                <img src={item.src} width={item.width} height={item.height} alt={item.alt} loading="lazy" />
+                <figcaption>{item.caption}</figcaption>
+              </figure>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="actions">
+        <a class="inline-link" href="/portfolio">The full portfolio</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-paper" id="about" data-reveal aria-labelledby="about-heading">
+    <div class="wrap about-grid">
+      <div class="about-copy">
+        <span class="rule" aria-hidden="true"></span>
+        <h2 id="about-heading">About</h2>
+        <p class="about-lead">
+          {site.name} is hired to do makeup for other people: brides, wedding parties, and guests at events.
+        </p>
+        <p>The work is the appointment. There is no product shop on this site.</p>
+        <p class="supply">[Client to supply: a short biography in your own words.]</p>
+        <div class="actions">
+          <a class="inline-link" href="/about">About {site.name}</a>
+        </div>
+      </div>
+      <figure class="about-figure">
+        <img
+          src={images.portrait.src}
+          width={images.portrait.width}
+          height={images.portrait.height}
+          alt={images.portrait.alt}
+          loading="lazy"
+        />
+        <figcaption>{images.portrait.caption}</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section theme-inverse" id="booking" data-reveal aria-labelledby="booking-heading">
+    <div class="wrap booking-band">
+      <div class="booking-copy">
+        <span class="rule" aria-hidden="true"></span>
+        <h2 id="booking-heading">Book a date</h2>
+        <p>A date is held when the deposit is paid. The balance is paid at the appointment.</p>
+      </div>
+      <div>
+        <ol class="steps">
+          <li>
+            <span class="service-index">01</span>
+            <p>Choose a service and a time.</p>
+          </li>
+          <li>
+            <span class="service-index">02</span>
+            <p>Pay the deposit. That holds the date.</p>
+          </li>
+          <li>
+            <span class="service-index">03</span>
+            <p>Meet at the agreed time. The balance is paid then.</p>
+          </li>
+        </ol>
+        <div class="actions">
+          <a class={buttonVariants({ size: "lg" })} href="/booking">{bookingLabel}</a>
+          <a class="inline-link" href="/contact">Write a message</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,24 @@
+---
+import Base from "../layouts/Base.astro";
+import ContactForm from "../components/ContactForm";
+import { site } from "../config/site";
+---
+
+<Base
+  title="Contact"
+  description={`Write to ${site.name} about a date, a question, or a time that is already held.`}
+>
+  <section class="page-start wrap" data-reveal>
+    <div class="contact-grid">
+      <div class="contact-copy">
+        <span class="rule" aria-hidden="true"></span>
+        <h1>Contact</h1>
+        <p>Write about a date, a question, or a time that is already held.</p>
+        <p>
+          A new appointment starts on the <a class="inline-link" href="/booking">booking page</a>.
+        </p>
+      </div>
+      <ContactForm client:load />
+    </div>
+  </section>
+</Base>

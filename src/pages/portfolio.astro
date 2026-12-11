@@ -1,0 +1,39 @@
+---
+import Base from "../layouts/Base.astro";
+import { portfolio, site } from "../config/site";
+---
+
+<Base
+  title="Portfolio"
+  description={`Bridal, evening, and daytime makeup by ${site.name}.`}
+>
+  <section class="page-start wrap-wide" data-reveal>
+    <span class="rule" aria-hidden="true"></span>
+    <h1>Portfolio</h1>
+    <p class="lead">Bridal days, evenings, and the details in between.</p>
+  </section>
+
+  <section class="section" data-reveal aria-labelledby="portfolio-list-heading">
+    <div class="wrap-wide">
+      <h2 id="portfolio-list-heading" class="sr-only">Photographs</h2>
+      <ul class="portfolio-grid">
+        {
+          portfolio.map((item, index) => (
+            <li>
+              <figure class="frame">
+                <img
+                  src={item.src}
+                  width={item.width}
+                  height={item.height}
+                  alt={item.alt}
+                  loading={index < 2 ? "eager" : "lazy"}
+                />
+                <figcaption>{item.caption}</figcaption>
+              </figure>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</Base>
